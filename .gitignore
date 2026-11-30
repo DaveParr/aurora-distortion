@@ -12,3 +12,7 @@ build/
 
 # macOS
 .DS_Store
+doctest.h
+test_dsp
+test_controls
+test_leds

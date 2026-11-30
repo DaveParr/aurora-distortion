@@ -118,3 +118,30 @@ See [context.md](context.md) for notes on physical LED positions, knob layout, b
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## heat
+
+`heat/` is an amp-style stereo distortion for Aurora, aimed at electric-guitar-ish
+Surface plucks, growly bass and distorted power chords (Chord v2).
+
+Signal path: input level → tight high-pass → noise gate → sustain → drive → soft/hard
+clip (with asymmetry) → 3-pole cab low-pass → sub-octave layer → dry/wet.
+
+| Control | Function |
+|---|---|
+| Warp | Drive |
+| Time | Sustain |
+| Blur | Character: overdrive → fuzz |
+| Reflect | Cab tone, dark → bright |
+| Mix | Dry/wet |
+| Atmosphere | Octave-down layer (best on mono bass) |
+| Reverse | Toggle soft / hard clip (LED blue = soft, purple = hard) |
+| Freeze | Hold for lead boost |
+| Shift+Mix / Warp / Time | Input level / Tight / Gate threshold |
+
+Every knob has CV, summed with the knob. The ring is a 6-segment input meter that goes
+green → blue → purple as the signal clips. The bottom LEDs glow blue when the sub layer is on.
+
+Host tests: `make -C heat/tests`. Audition renders without hardware:
+`g++ -O2 -std=c++14 -o render heat/tools/render.cpp && ./render outdir/`.
+Build firmware: `make build PROJECT=heat`.
